@@ -1,0 +1,149 @@
+import React from 'react';
+import { MenuItem } from '../data/menu';
+
+interface SimpleMenuPDFProps {
+  items: MenuItem[];
+  restaurantName: string;
+}
+
+export const SimpleMenuPDF: React.FC<SimpleMenuPDFProps> = ({ items, restaurantName }) => {
+  const categories = Array.from(new Set(items.map(item => item.category)));
+  
+  return (
+    <div 
+      id="printable-menu"
+      style={{ 
+        width: '750px',
+        fontFamily: 'system-ui, -apple-system, sans-serif',
+        color: '#161616',
+        background: '#fff4ef',
+        margin: '0 auto',
+        padding: '0',
+        lineHeight: 1.2,
+      }}
+    >
+      {/* HEADER ESTILO APP */}
+      <div style={{ 
+        background: 'linear-gradient(to right, #ff441f, #ffb000)',
+        padding: '30px 40px',
+        color: 'white',
+        textAlign: 'center',
+        borderBottom: '1px solid rgba(0,0,0,0.1)'
+      }}>
+        <div style={{ fontSize: '10px', fontWeight: '900', textTransform: 'uppercase', letterSpacing: '3px', opacity: 0.8, marginBottom: '5px' }}>
+          Restaurant View
+        </div>
+        <h1 style={{ fontSize: '32px', fontWeight: '900', margin: 0 }}>
+          {restaurantName}
+        </h1>
+      </div>
+
+      <div style={{ padding: '30px' }}>
+        {/* BANNER VISUAL (Simulando la App) */}
+        <div style={{ 
+          background: 'white',
+          borderRadius: '32px',
+          padding: '25px',
+          boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
+          marginBottom: '30px',
+          border: '1px solid rgba(0,0,0,0.05)'
+        }}>
+          <h2 style={{ fontSize: '42px', fontWeight: '900', margin: '0 0 15px 0', color: '#161616' }}>{restaurantName}</h2>
+          <div style={{ display: 'flex', gap: '15px', fontSize: '14px', fontWeight: 'bold', color: '#666' }}>
+            <span style={{ color: '#06C167' }}>★ 4.8</span>
+            <span>•</span>
+            <span>{items.length} Platillos</span>
+            <span>•</span>
+            <span style={{ color: '#ff441f' }}>Rappi Free Delivery</span>
+          </div>
+        </div>
+
+        {/* NAVEGACIÓN DE CATEGORÍAS */}
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '35px', overflow: 'hidden' }}>
+          {categories.map((cat, i) => (
+            <span key={cat} style={{ 
+              background: i === 0 ? '#ff441f' : 'white',
+              color: i === 0 ? 'white' : '#ff441f',
+              padding: '8px 18px',
+              borderRadius: '20px',
+              fontSize: '11px',
+              fontWeight: '900',
+              border: '1px solid rgba(255,68,31,0.1)',
+              textTransform: 'uppercase'
+            }}>
+              {cat}
+            </span>
+          ))}
+        </div>
+
+        {/* LISTADO DE PLATILLOS ESTILO APP CARDS */}
+        {categories.map((category) => (
+          <div key={category} style={{ marginBottom: '40px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '20px' }}>
+              <div style={{ width: '8px', height: '30px', borderRadius: '4px', background: '#06C167' }} />
+              <h3 style={{ fontSize: '24px', fontWeight: '900', margin: 0, textTransform: 'uppercase', color: '#161616' }}>{category}</h3>
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+              {items.filter(item => item.category === category).map((item) => (
+                <div key={item.id} style={{ 
+                  background: 'white',
+                  borderRadius: '24px',
+                  padding: '20px',
+                  border: '1px solid rgba(0,0,0,0.05)',
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  gap: '20px',
+                  pageBreakInside: 'avoid'
+                }}>
+                  <div style={{ flex: 1 }}>
+                    <h4 style={{ fontSize: '18px', fontWeight: '900', margin: '0 0 8px 0', color: '#161616' }}>{item.name}</h4>
+                    <p style={{ fontSize: '13px', color: '#666', margin: '0 0 15px 0', lineHeight: '1.4' }}>{item.description}</p>
+                    <span style={{ 
+                      background: 'linear-gradient(to right, #ff441f, #ffb000)',
+                      color: 'white',
+                      padding: '6px 15px',
+                      borderRadius: '12px',
+                      fontSize: '16px',
+                      fontWeight: '900'
+                    }}>
+                      ${item.price.toFixed(2)}
+                    </span>
+                  </div>
+                  <div style={{ 
+                    width: '100px', 
+                    height: '100px', 
+                    background: '#f7f0e6', 
+                    borderRadius: '16px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    overflow: 'hidden'
+                  }}>
+                    <img src={item.image} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* FOOTER ESTILO APP */}
+      <div style={{ 
+        background: 'black', 
+        color: 'white', 
+        padding: '30px 40px', 
+        textAlign: 'center'
+      }}>
+        <div style={{ fontSize: '11px', fontWeight: '900', color: '#06C167', textTransform: 'uppercase', letterSpacing: '2px', marginBottom: '10px' }}>
+          Estatus Elite Uber Eats
+        </div>
+        <h3 style={{ fontSize: '20px', fontWeight: '900', margin: '0 0 5px 0' }}>{restaurantName}</h3>
+        <p style={{ fontSize: '10px', color: '#666', textTransform: 'uppercase', letterSpacing: '1px' }}>
+          © 2026 UBER EATS CLONE • {new Date().toLocaleDateString()}
+        </p>
+      </div>
+    </div>
+  );
+};
